@@ -40,7 +40,7 @@ export const SEPARATOR_SPACING = Object.freeze({
 /** Brand facts and copy taken from the live Everfield website. */
 export const EVERFIELD = Object.freeze({
   name: 'Everfield',
-  title: 'Everfield — Free Game Server Hosting',
+  title: 'Everfield',
   tagline: 'Get your server now. Free, forever.',
   description:
     'Everfield is free game server hosting with a clean control panel, live console and total control. Get your server now.',
@@ -86,7 +86,7 @@ export function buildEverfieldComponents({ siteUrl = EVERFIELD.siteUrl } = {}) {
           components: [
             {
               type: COMPONENT_TYPES.TEXT_DISPLAY,
-              content: `## Everfield — Free Game Server Hosting\nGet your server now. **Free, forever.**`,
+              content: `## Everfield\nGet your server now. **Free, forever.**`,
             },
           ],
           accessory: {
