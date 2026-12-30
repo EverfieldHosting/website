@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #050605;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: var(--color-ink);
+    color: white;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: white;
+    color: black;
+  }
+}
+
+.backdrop-vignette {
+  background:
+    linear-gradient(to bottom, rgba(1, 5, 3, 0.56) 0%, rgba(1, 5, 3, 0.12) 25%, rgba(1, 5, 3, 0.16) 68%, rgba(1, 5, 3, 0.86) 100%),
+    radial-gradient(ellipse 74% 68% at 50% 44%, rgba(1, 5, 3, 0.34) 0%, rgba(1, 5, 3, 0.12) 48%, rgba(1, 5, 3, 0.02) 70%, rgba(1, 5, 3, 0.58) 100%);
+}
+
+.backdrop-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.65) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 65% at 50% 52%, black 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 62% 65% at 50% 52%, black 0%, transparent 78%);
+}
+
+
+.parallax-photo {
+  transform: translate3d(calc(var(--px, 0) * -28px), calc(var(--py, 0) * -18px), 0) scale(1.08);
+  will-change: transform;
+}
+
+.parallax-dots {
+  transform: translate3d(calc(var(--px, 0) * -52px), calc(var(--py, 0) * -34px), 0) scale(1.16);
+  will-change: transform;
+}
+
+.sidebar-raven {
+  transform: translate3d(calc(var(--px, 0) * 34px), calc(var(--py, 0) * 22px), 0) rotate(-11deg);
+  will-change: transform;
+}
+
+.site-menu {
+  visibility: hidden;
+  transform: translateX(100%);
+  transition:
+    transform 550ms cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 550ms;
+}
+
+.site-menu[data-open="true"] {
+  visibility: visible;
+  transform: translateX(0);
+  transition:
+    transform 550ms cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 0s;
+}
+
+.sidebar-glow {
+  background: radial-gradient(ellipse 55% 55% at 82% 86%, rgba(255, 255, 255, 0.07), transparent 70%);
+}
+
+.sidebar-link {
+  font-size: clamp(2.6rem, min(11.5vw, 13.5vh), 7.5rem);
+}
+
+@media (max-height: 740px) {
+  .sidebar-nav {
+    margin-top: 1.5rem;
+  }
+
+  .sidebar-link {
+    font-size: clamp(2.2rem, min(10.5vw, 9.5vh), 5.75rem);
+  }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .home-hero h1 {
+    font-size: clamp(2.1rem, 12vh, 3.5rem);
+  }
+
+  .home-hero p {
+    margin-top: 0.7rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .home-hero .hero-actions {
+    margin-top: 1rem;
+  }
+
+  .home-hero .hero-actions a {
+    height: 2.5rem;
+    padding-inline: 1.1rem;
+    font-size: 0.8125rem;
+  }
+
+  .sidebar-shell {
+    padding-top: 1.1rem;
+    padding-bottom: 1rem;
+  }
+
+  .sidebar-logo-icon {
+    height: 2rem;
+  }
+
+  .sidebar-logo-text {
+    font-size: 1rem;
+  }
+
+  .sidebar-nav {
+    margin-top: 0.8rem;
+  }
+
+  .sidebar-nav ul {
+    gap: 0.3rem;
+  }
+
+  .sidebar-link {
+    font-size: clamp(2rem, min(12.5vh, 11.5vw), 4.5rem);
+  }
+
+  .sidebar-raven {
+    right: -1.25rem;
+    bottom: -1.25rem;
+    width: min(52vw, 58vh);
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
