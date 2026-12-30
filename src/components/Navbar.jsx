@@ -1,4 +1,4 @@
-import icon from '../../Assets/icon.png';
+import RavenMark from './RavenMark';
 
 export default function Navbar({ onOpenMenu, buttonRef }) {
   return (
@@ -9,12 +9,7 @@ export default function Navbar({ onOpenMenu, buttonRef }) {
           aria-label="Everfield home"
           className="group flex items-center gap-2.5 rounded-sm sm:gap-3"
         >
-          <img
-            src={icon}
-            alt=""
-            draggable={false}
-            className="h-6 w-auto select-none sm:h-7"
-          />
+          <RavenMark alt="" sizes="56px" className="h-6 w-auto select-none sm:h-7" />
           <span className="text-[13px] font-semibold uppercase tracking-[0.24em] text-white transition-colors duration-200 group-hover:text-white/80 sm:text-sm">
             Everfield
           </span>

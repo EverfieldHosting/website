@@ -55,6 +55,16 @@
 }
 
 
+.forest-backdrop {
+  background-color: #050605;
+  background-image:
+    linear-gradient(rgba(5, 6, 5, 0.18), rgba(5, 6, 5, 0.18)),
+    url("data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwBACdASogABIAPt1cpkyopSOiMAgBEBuJZQC+SCHgY91wXkeMmfgGbu7cczkwAP71eTl0gUjLp9y9K5j7Nv9UvhOM5zu7EFy6eyROz9kR0lp1If3JeXQg/YHQQgTzkul/nzAH8HGkce67nDlvmLjh7rU7RGyAAAA=");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 .parallax-photo {
   transform: translate3d(calc(var(--px, 0) * -28px), calc(var(--py, 0) * -18px), 0) scale(1.08);
   will-change: transform;

@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { LINKS } from '../config';
 import DiscordIcon from './icons/DiscordIcon';
 
+
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="home-hero relative z-10 mx-auto w-full max-w-[1160px] text-center">

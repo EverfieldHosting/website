@@ -1,7 +1,7 @@
 import { ArrowUpRight, LifeBuoy } from 'lucide-react';
-import icon from '../../Assets/icon.png';
 import { LINKS } from '../config';
 import DiscordIcon from './icons/DiscordIcon';
+import RavenMark from './RavenMark';
 
 const FOOTER_COLUMNS = [
   {
@@ -49,7 +49,7 @@ export default function Footer() {
               aria-label="Everfield home"
               className="inline-flex items-center gap-3 rounded-sm"
             >
-              <img src={icon} alt="" draggable={false} className="h-7 w-auto select-none" />
+              <RavenMark alt="" sizes="56px" className="h-7 w-auto select-none" />
               <span className="text-[15px] font-semibold uppercase tracking-[0.24em] text-white">
                 Everfield
               </span>
@@ -109,10 +109,9 @@ export default function Footer() {
           ))}
 
           <div className="hidden items-center justify-center lg:flex" aria-hidden="true">
-            <img
-              src={icon}
+            <RavenMark
               alt=""
-              draggable={false}
+              sizes="176px"
               className="w-44 -scale-x-100 select-none opacity-90 drop-shadow-[0_0_38px_rgba(255,255,255,0.08)]"
             />
           </div>

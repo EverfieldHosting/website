@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import backgroundImage from '../../Assets/background.png';
-import icon from '../../Assets/icon.png';
 import { MENU_ITEMS } from '../config';
 import useMouseParallax from '../hooks/useMouseParallax';
 import DiscordIcon from './icons/DiscordIcon';
+import ForestPhoto from './ForestPhoto';
+import RavenMark from './RavenMark';
 
 export default function Sidebar({ open, onClose, returnFocusRef }) {
   const panelRef = useRef(null);
@@ -72,12 +72,13 @@ export default function Sidebar({ open, onClose, returnFocusRef }) {
       data-open={open}
       className="site-menu fixed inset-0 z-50 overflow-hidden bg-ink text-white"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <img
-          src={backgroundImage}
-          alt=""
-          draggable={false}
-          className="parallax-photo h-full w-full select-none object-cover object-center opacity-90 brightness-[0.62] contrast-[1.02] saturate-[1.05]"
+      <div
+        aria-hidden="true"
+        className="forest-backdrop pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <ForestPhoto
+          loadedOpacity={0.9}
+          className="parallax-photo h-full w-full select-none object-cover object-center brightness-[0.62] contrast-[1.02] saturate-[1.05]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/55" />
@@ -86,11 +87,10 @@ export default function Sidebar({ open, onClose, returnFocusRef }) {
         <div className="absolute left-6 top-0 h-full w-px bg-white/10 sm:left-10 lg:left-12" />
       </div>
 
-      <img
-        src={icon}
+      <RavenMark
         alt=""
         aria-hidden="true"
-        draggable={false}
+        sizes="(min-width: 1024px) 46vw, (min-width: 640px) 58vw, 74vw"
         className="sidebar-raven pointer-events-none absolute -bottom-8 -right-8 w-[74vw] max-w-[660px] select-none opacity-95 drop-shadow-[0_0_70px_rgba(0,0,0,0.45)] sm:-bottom-14 sm:-right-12 sm:w-[58vw] lg:-bottom-24 lg:-right-8 lg:w-[46vw] lg:max-w-[700px]"
       />
 
@@ -101,10 +101,9 @@ export default function Sidebar({ open, onClose, returnFocusRef }) {
           aria-label="Everfield home"
           className="sidebar-logo inline-flex w-fit items-center gap-3 sm:gap-4"
         >
-          <img
-            src={icon}
+          <RavenMark
             alt=""
-            draggable={false}
+            sizes="112px"
             className="sidebar-logo-icon h-10 w-auto select-none sm:h-12 lg:h-14"
           />
           <span className="sidebar-logo-text text-[19px] font-semibold uppercase tracking-[0.22em] text-white sm:text-[22px] lg:text-[26px]">

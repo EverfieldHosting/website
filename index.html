@@ -15,6 +15,17 @@
     <link rel="icon" type="image/png" sizes="128x128" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
+    <!-- Hero forest background (loads first) -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/everfield-forest-1672.webp"
+      imagesrcset="/images/everfield-forest-960.webp 960w, /images/everfield-forest-1280.webp 1280w, /images/everfield-forest-1672.webp 1672w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
     <!-- Open Graph / Discord, Facebook, and other link previews -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Everfield" />
