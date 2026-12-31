@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { LINKS } from '../config';
 import DiscordIcon from './icons/DiscordIcon';
@@ -47,6 +48,24 @@ export default function Hero() {
           Join Discord
         </a>
       </div>
+
+      <p className="mx-auto mt-5 max-w-[34rem] text-[11px] leading-[1.6] text-white/45 sm:text-xs">
+        By continuing, you agree to Everfield&apos;s{' '}
+        <Link
+          to="/terms"
+          className="text-white/70 underline decoration-white/25 underline-offset-2 transition-colors duration-200 hover:text-white"
+        >
+          Terms of Service
+        </Link>{' '}
+        and acknowledge our{' '}
+        <Link
+          to="/privacy"
+          className="text-white/70 underline decoration-white/25 underline-offset-2 transition-colors duration-200 hover:text-white"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </section>
   );
 }

@@ -168,6 +168,85 @@
   }
 }
 
+.legal-body {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+
+.legal-body h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 0.85rem;
+  color: #fff;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.legal-body h3 {
+  margin-top: 1.9rem;
+  margin-bottom: 0.6rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.legal-body p {
+  margin-top: 0.85rem;
+}
+
+.legal-body ul {
+  margin-top: 0.75rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.legal-body li {
+  margin-top: 0.4rem;
+  padding-left: 0.25rem;
+}
+
+.legal-body li::marker {
+  color: rgba(155, 227, 111, 0.75);
+}
+
+.legal-body strong {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+.legal-body a {
+  color: #9be36f;
+  text-decoration: underline;
+  text-decoration-color: rgba(155, 227, 111, 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 180ms ease;
+}
+
+.legal-body a:hover {
+  text-decoration-color: currentColor;
+}
+
+.legal-body > :first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 640px) {
+  .legal-body {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .legal-body h2 {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

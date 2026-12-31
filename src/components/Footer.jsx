@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, LifeBuoy } from 'lucide-react';
 import { LINKS } from '../config';
 import DiscordIcon from './icons/DiscordIcon';
@@ -7,7 +8,7 @@ const FOOTER_COLUMNS = [
   {
     heading: 'Explore',
     links: [
-      { label: 'Home', href: '#home', external: false },
+      { label: 'Home', href: '/', external: false },
       { label: 'Panel', href: LINKS.panel, external: true },
     ],
   },
@@ -16,6 +17,14 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Discord', href: LINKS.discord, external: true },
       { label: 'Support', href: LINKS.discord, external: true },
+    ],
+  },
+  {
+    heading: 'Legal',
+    links: [
+      { label: 'Terms of Service', href: '/terms', external: false },
+      { label: 'Privacy Policy', href: '/privacy', external: false },
+      { label: 'Aivink', href: LINKS.aivink, external: true },
     ],
   },
 ];
@@ -38,14 +47,52 @@ const SOCIAL_LINKS = [
   },
 ];
 
+function FooterLink({ link }) {
+  const className =
+    'group inline-flex items-center gap-1 text-sm text-white/60 transition-colors duration-200 hover:text-white';
+
+  const content = (
+    <>
+      {link.label}
+      {link.external && (
+        <ArrowUpRight
+          aria-hidden="true"
+          size={13}
+          strokeWidth={1.8}
+          className="text-white/35 transition-colors duration-200 group-hover:text-white/80"
+        />
+      )}
+    </>
+  );
+
+  if (link.external) {
+    return (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={link.href} className={className}>
+      {content}
+    </Link>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="relative z-10 w-full border-t border-white/[0.06] bg-[#070907]">
       <div className="mx-auto w-full max-w-[1180px] px-5 pb-8 pt-14 sm:px-8 lg:px-0">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,0.85fr)]">
-          <div className="col-span-2 lg:col-span-1">
-            <a
-              href="#home"
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.75fr)_minmax(0,0.75fr)_minmax(0,0.85fr)_minmax(0,0.8fr)]">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+            <Link
+              to="/"
               aria-label="Everfield home"
               className="inline-flex items-center gap-3 rounded-sm"
             >
@@ -53,7 +100,7 @@ export default function Footer() {
               <span className="text-[15px] font-semibold uppercase tracking-[0.24em] text-white">
                 Everfield
               </span>
-            </a>
+            </Link>
 
             <p className="mt-5 max-w-[21rem] text-sm leading-[1.65] text-white/60">
               Game server hosting built for you and your friends. A clean control panel, live
@@ -86,22 +133,7 @@ export default function Footer() {
               <ul className="mt-5 space-y-3.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target={link.external ? '_blank' : undefined}
-                      rel={link.external ? 'noopener noreferrer' : undefined}
-                      className="group inline-flex items-center gap-1 text-sm text-white/60 transition-colors duration-200 hover:text-white"
-                    >
-                      {link.label}
-                      {link.external && (
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          size={13}
-                          strokeWidth={1.8}
-                          className="text-white/35 transition-colors duration-200 group-hover:text-white/80"
-                        />
-                      )}
-                    </a>
+                    <FooterLink link={link} />
                   </li>
                 ))}
               </ul>
