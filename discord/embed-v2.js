@@ -46,7 +46,7 @@ export const EVERFIELD = Object.freeze({
     'Everfield is free game server hosting with a clean control panel, live console and total control. Get your server now.',
   siteUrl: 'https://everfields.xyz',
   panelUrl: 'https://panel.everfields.xyz/',
-  discordUrl: 'https://discord.gg/T76DDMyCAg',
+  discordUrl: 'https://discord.gg/KzgTRBZv8K',
   accentColor: 0x9be36f, // Everfield green used for "Free, forever."
   images: Object.freeze({
     card: '/og-image.png', // 1200x630 social card

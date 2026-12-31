@@ -1,6 +1,6 @@
 export const LINKS = {
   panel: 'https://panel.everfields.xyz/',
-  discord: 'https://discord.gg/T76DDMyCAg',
+  discord: 'https://discord.gg/KzgTRBZv8K',
 };
 
 export const MENU_ITEMS = [
