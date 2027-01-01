@@ -15,7 +15,7 @@ function walk(components, visit, depth = 0) {
   for (const component of components) {
     visit(component, depth);
     if (Array.isArray(component.components)) walk(component.components, visit, depth + 1);
-    // Accessories (Thumbnail, Button) are components too, just nested under `accessory`.
+
     if (component.accessory) walk([component.accessory], visit, depth + 1);
   }
 }
@@ -52,8 +52,6 @@ test('container uses Everfield accent color and contains the expected components
   ]) {
     assert.ok(types.has(required), `missing component type ${required}`);
   }
-
-  // Action Rows are not allowed alongside IS_COMPONENTS_V2.
   assert.equal(types.has(1), false);
 });
 

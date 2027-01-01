@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiGet, apiPost } from '../api';
 
-// Loads the current session from the backend (HttpOnly cookie based).
-// status: 'loading' | 'authenticated' | 'anonymous'
 export default function useAuth() {
   const [status, setStatus] = useState('loading');
   const [user, setUser] = useState(null);

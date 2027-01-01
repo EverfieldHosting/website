@@ -81,6 +81,10 @@ export default function App() {
                 </main>
               </section>
 
+              <section id="hosting" className="relative z-10 mx-auto w-full max-w-[1360px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+                <Dashboard />
+              </section>
+
               <Footer />
             </div>
 
@@ -91,30 +95,6 @@ export default function App() {
       <Route path="/terms" element={renderLegal('terms')} />
       <Route path="/privacy" element={renderLegal('privacy')} />
       <Route path="/legal/*" element={renderLegal()} />
-      <Route
-        path="/dashboard"
-        element={
-          <>
-            <div
-              id="dashboard"
-              inert={menuOpen ? true : undefined}
-              aria-hidden={menuOpen ? 'true' : undefined}
-              className="relative flex min-h-dvh w-full flex-col bg-ink font-sans text-white"
-            >
-              <Navbar onOpenMenu={openMenu} buttonRef={menuButtonRef} />
-              <main className="relative z-10 mx-auto w-full max-w-[1360px] flex-1 px-5 pt-10 sm:px-8 lg:px-12">
-                <h1 className="mb-6 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
-                  Dashboard
-                </h1>
-                <Dashboard />
-              </main>
-              <Footer />
-            </div>
-
-            <Sidebar open={menuOpen} onClose={closeMenu} returnFocusRef={menuButtonRef} />
-          </>
-        }
-      />
     </Routes>
   );
 }
