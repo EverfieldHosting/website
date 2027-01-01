@@ -20,6 +20,7 @@ export default function Dashboard() {
   const [selectedEgg, setSelectedEgg] = useState(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null); // { type: 'ok' | 'error', text }
+  const [panelAccount, setPanelAccount] = useState(null); // one-time panel credentials
 
   const showError = useCallback((e) => {
     setNotice({ type: 'error', text: e && e.message ? e.message : 'Something went wrong.' });
@@ -69,6 +70,7 @@ export default function Dashboard() {
         plan_id: selectedPlan.id,
         egg_id: selectedEgg.egg_id,
       });
+      if (d && d.panel_account) setPanelAccount(d.panel_account);
       setNotice({ type: 'ok', text: (d && d.message) || 'Provisioning started.' });
       await refreshServer();
     } catch (e) {
@@ -76,6 +78,7 @@ export default function Dashboard() {
         window.location.href = loginUrl();
         return;
       }
+      if (e.data && e.data.panel_account) setPanelAccount(e.data.panel_account);
       showError(e);
     } finally {
       setBusy(false);
@@ -190,6 +193,34 @@ export default function Dashboard() {
         >
           {notice.text}
         </div>
+      )}
+
+      {/* ---- Auto-created game panel account (credentials shown once) ---- */}
+      {panelAccount && (
+        <section className="rounded-2xl border border-[#9be36f]/30 bg-[#9be36f]/[0.06] p-5 sm:p-6">
+          <h2 className="text-lg font-semibold text-white">Your panel account</h2>
+          <p className="mt-1 text-sm text-white/60">
+            We created a game panel account for you. Save these details now — the password is shown only once.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+              <p className="text-xs text-white/50">Username</p>
+              <p className="mt-1 break-all font-mono text-sm text-white">{panelAccount.username}</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+              <p className="text-xs text-white/50">Password</p>
+              <p className="mt-1 break-all font-mono text-sm text-white">{panelAccount.password}</p>
+            </div>
+          </div>
+          <a
+            href={panelAccount.login_url || LINKS.panel}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-black/25 px-4 text-sm font-medium text-white/90 transition-colors hover:border-white/30 hover:bg-white/[0.12]"
+          >
+            Log in to panel <ArrowRight size={14} />
+          </a>
+        </section>
       )}
 
       {/* ---- Current server ---- */}

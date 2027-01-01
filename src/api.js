@@ -16,6 +16,7 @@ async function parseEnvelope(res) {
     err.status = res.status;
     err.code = data && data.error;
     err.details = data && data.details;
+    err.data = data;
     throw err;
   }
   return data;
